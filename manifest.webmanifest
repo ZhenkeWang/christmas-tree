@@ -1,7 +1,7 @@
 {
-  "name": "点亮你的圣诞树 · Merry Christmas",
-  "short_name": "圣诞树",
-  "description": "写下名字，点亮一棵只属于你的发光圣诞树。",
+  "name": "点亮你的星河圣诞树 · Merry Christmas",
+  "short_name": "星河圣诞树",
+  "description": "写下名字，点亮一棵只属于你的 3D 星河圣诞树。",
   "lang": "zh-CN",
   "dir": "ltr",
   "start_url": "./",
