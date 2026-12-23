@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=5">
+  <meta name="theme-color" content="#03100d">
+  <meta name="color-scheme" content="dark">
+  <title>点亮你的专属圣诞树 · Merry Christmas</title>
+  <meta name="description" content="写下名字，点亮一棵会发光的 3D 圣诞树。收下今夜的圣诞祝福，把这份光分享给想念的人。">
+  <meta name="author" content="A Christmas gift made with light">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://zhenkewang.github.io/christmas-tree/">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:site_name" content="Merry Christmas 2026">
+  <meta property="og:title" content="点亮你的专属圣诞树 · Merry Christmas">
+  <meta property="og:description" content="写下名字，点亮一棵会发光的 3D 圣诞树。收下今夜的圣诞祝福，把这份光分享给想念的人。">
+  <meta property="og:url" content="https://zhenkewang.github.io/christmas-tree/">
+  <meta property="og:image" content="https://zhenkewang.github.io/christmas-tree/assets/og-cover.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="夜色中闪烁的金色圣诞树与 Merry Christmas 艺术字">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="点亮你的专属圣诞树 · Merry Christmas">
+  <meta name="twitter:description" content="写下名字，点亮一棵会发光的 3D 圣诞树。收下今夜的圣诞祝福，把这份光分享给想念的人。">
+  <meta name="twitter:image" content="https://zhenkewang.github.io/christmas-tree/assets/og-cover.jpg">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="圣诞树">
+  <meta name="format-detection" content="telephone=no">
+  <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="./assets/apple-touch-icon.png">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="preload" as="font" type="font/woff2" href="./assets/fonts/greatvibes.woff2" crossorigin>
+  <link rel="preload" as="font" type="font/woff2" href="./assets/fonts/cinzel.woff2" crossorigin>
+  <link rel="stylesheet" href="./assets/fonts/mashanzheng.css">
+  <link rel="stylesheet" href="./assets/css/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#nameInput">直接输入名字</a>
+
+  <canvas id="scene" role="img" aria-label="一棵在雪夜里发光旋转的 3D 圣诞树"></canvas>
+
+  <!-- 分享缩略图：供微信等抓取首图使用，视觉上隐藏但保留在渲染树中 -->
+  <img class="share-thumb" src="./assets/og-cover.jpg" alt="" aria-hidden="true" width="1200" height="630">
+
+  <div class="flash" id="flash" aria-hidden="true"></div>
+
+  <section class="intro" id="intro" aria-label="输入名字，点亮圣诞树">
+    <div class="intro__aurora" aria-hidden="true"></div>
+    <form class="invite" id="nameForm" novalidate>
+      <div class="invite__crest" aria-hidden="true">
+        <span class="crest-line"></span>
+        <svg class="crest-star" viewBox="0 0 32 32" width="26" height="26" aria-hidden="true">
+          <path d="M16 1.8l3.6 10.6L30 16l-10.4 3.6L16 30.2l-3.6-10.6L2 16l10.4-3.6L16 1.8z" fill="currentColor"/>
+        </svg>
+        <span class="crest-line"></span>
+      </div>
+      <p class="invite__eyebrow">A LITTLE CHRISTMAS GIFT</p>
+      <p class="invite__title" aria-hidden="true">把名字写进<br><span>圣诞夜</span></p>
+      <p class="invite__sub">点亮一棵只属于你的圣诞树</p>
+
+      <div class="field" id="field">
+        <label class="sr-only" for="nameInput">你的名字</label>
+        <input id="nameInput" name="name" type="text" maxlength="12" placeholder="输入你的名字"
+               autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false"
+               enterkeyhint="go" aria-describedby="nameError">
+        <span class="field__spark" aria-hidden="true">✦</span>
+      </div>
+      <p class="field__error" id="nameError" role="alert" aria-live="polite"></p>
+
+      <button class="btn-ignite" id="igniteBtn" type="submit">
+        <span class="btn-ignite__glow" aria-hidden="true"></span>
+        <span class="btn-ignite__label">点亮圣诞树</span>
+        <span class="btn-ignite__star" aria-hidden="true">✦</span>
+      </button>
+      <p class="invite__hint">名字只保存在这台设备上</p>
+    </form>
+    <p class="intro__foot" aria-hidden="true">25 · 12 · 2026</p>
+  </section>
+
+  <section class="stage-ui" id="stageUI" aria-label="祝福操作" aria-hidden="true" inert>
+    <h1 class="sr-only" id="stageTitle"></h1>
+    <p class="hint" id="dragHint" aria-hidden="true">拖动旋转 · 轻触撒下星光</p>
+    <div class="toolbar" role="group" aria-label="保存或分享这份祝福">
+      <button class="tool tool--primary" id="saveBtn" type="button">
+        <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 3v12m0 0l-4.2-4.2M12 15l4.2-4.2M4.5 17.2v1.6A1.7 1.7 0 006.2 20.5h11.6a1.7 1.7 0 001.7-1.7v-1.6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span>保存卡片</span>
+      </button>
+      <button class="tool" id="shareBtn" type="button">
+        <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="18" cy="5.5" r="2.6" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="6" cy="12" r="2.6" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="18" cy="18.5" r="2.6" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M8.4 10.7l7.2-3.8M8.4 13.3l7.2 3.8" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+        <span>分享给朋友</span>
+      </button>
+      <button class="tool" id="againBtn" type="button">
+        <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M5.2 8.6A7.6 7.6 0 1119 12M5.2 8.6V4.8m0 3.8h3.9" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span>换个名字</span>
+      </button>
+    </div>
+  </section>
+
+  <div class="modal" id="posterModal" role="dialog" aria-modal="true" aria-labelledby="posterTitle" hidden>
+    <div class="modal__card" role="document">
+      <div class="modal__head">
+        <p class="modal__eyebrow">YOUR CHRISTMAS CARD</p>
+        <h2 class="modal__title" id="posterTitle">圣诞祝福卡片</h2>
+      </div>
+      <div class="poster-frame">
+        <img id="posterImg" alt="你的圣诞祝福卡片预览" draggable="false">
+      </div>
+      <p class="modal__hint">长按图片保存，再发到微信聊天框</p>
+      <div class="modal__actions">
+        <a class="tool tool--primary" id="posterDownload" download="christmas-2026.jpg">
+          <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 3v12m0 0l-4.2-4.2M12 15l4.2-4.2M4.5 17.2v1.6A1.7 1.7 0 006.2 20.5h11.6a1.7 1.7 0 001.7-1.7v-1.6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span>保存图片</span>
+        </a>
+        <button class="tool" id="posterClose" type="button">关闭</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <noscript>
+    <div class="noscript">这棵圣诞树需要开启 JavaScript 才能发光。请在浏览器中启用后刷新页面。</div>
+  </noscript>
+
+  <script src="./assets/js/app.js" defer></script>
+</body>
+</html>
