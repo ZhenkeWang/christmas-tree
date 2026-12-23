@@ -16,7 +16,7 @@
 
 | 鏂囦欢 | 瑙勬牸 | 璇存槑 |
 | --- | --- | --- |
-| `merry-christmas-wangzhenke.png` | 1080脳1440锛?.85 MB | 绁濈鍗＄墖锛岃亰澶╂閲屾渶绋炽€佹渶娓呮櫚 |
+| `merry-christmas-wangzhenke.png` | 1080脳1440锛?.87 MB | 绁濈鍗＄墖锛岃亰澶╂閲屾渶绋炽€佹渶娓呮櫚 |
 | `merry-christmas-wangzhenke.mp4` | 720脳1560锛?.4 绉掞紝H.264锛?.6 MB | 杈撳叆鍚嶅瓧 鈫?杞満 鈫?浜伅 鈫?鑹烘湳瀛楀叏绋嬪綍灞?|
 | `merry-christmas-demo.gif` | 320 瀹斤紝12 fps锛?.4 MB | 鍚屼笂鐨勮交閲忓惊鐜姩鍥撅紝鑱婂ぉ妗嗚嚜鍔ㄦ挱鏀?|
 
@@ -73,7 +73,7 @@ christmas-tree/
 鈹? 鈹溾攢 galaxy/{scene.js,main.js,poster.js}
 鈹? 鈹斺攢 fonts/                 鈫?瀛椾綋婧愭枃浠?鈹溾攢 scripts/build.mjs
 鈹溾攢 tools/
-鈹? 鈹溾攢 qa_galaxy.py           鈫?鏈湴鍏ㄦ祦绋?QA锛氭埅鍥?+ 1080脳1440/瀹界増娴锋姤钀界洏 + 浜や簰/寮圭獥/鍒嗕韩/閿洏/闄嶇骇/闀垮悕瀛?杩斿洖
+鈹? 鈹溾攢 qa_galaxy.py           鈫?鏈湴鍏ㄦ祦绋?QA锛氭埅鍥?+ 1080脳1440/瀹界増娴锋姤钀界洏 + 浜や簰/寮圭獥/鍒嗕韩/閿洏/绌哄€奸敊璇?闀垮悕瀛?杩斿洖
 鈹? 鈹溾攢 perf.py                鈫?鐪熷疄 GPU 甯х巼鎺㈡祴锛堟闈?/ 鎵嬫満 3x DPR锛?鈹? 鈹溾攢 verify_public.py       鈫?绾夸笂鍦板潃鍐掔儫锛堟柊娴佺▼锛氬悕瀛楅棬妲?/ 鏃ч摼鎺ュ洖閫€ / 鍗＄墖 / 鍒嗕韩闄嶇骇 / 鎺у埗鍙帮級
 鈹? 鈹溾攢 record_demo.py         鈫?褰?720脳1560 杩囩▼瑙嗛锛堣緭鍏?鈫?杞満 鈫?浜伅锛?鈹? 鈹溾攢 make_assets.py         鈫?浠庢捣鎶?瀹界増婧愬浘鐢熸垚 OG 棣栧浘涓庡悇灏哄鍥炬爣
 鈹? 鈹斺攢 build_fonts.py / subset_fonts.py / inspect_ref.py / probe_galaxy.py 鈫?瀛椾綋涓庡紑鍙戣緟鍔?鈹溾攢 shots/                    鈫?QA 鎴浘銆佸弬鑰冨浘銆佸綍灞忓師濮嬫枃浠讹紙涓嶉儴缃诧級

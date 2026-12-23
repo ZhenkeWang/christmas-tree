@@ -3,6 +3,21 @@
    Original visual system (deep-space emerald + champagne gold)
    ============================================================ */
 
+@font-face {
+  font-family: "GreatVibes";
+  src: url("../fonts/greatvibes.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Cinzel";
+  src: url("../fonts/cinzel.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 400 900;
+  font-display: swap;
+}
+
 :root {
   --ink: #030909;
   --ink-2: #06120f;
@@ -924,7 +939,7 @@ body.is-lit #greetScript .ch {
 
   .stage-ui { padding-bottom: calc(94px + var(--safe-bottom)); }
   .greet__name { font-size: clamp(42px, 11.6vw, 58px); }
-  .greet__script { font-size: clamp(38px, 10.8vw, 56px); }
+  .greet__script { font-size: clamp(38px, 10.8vw, 56px); margin-top: 0.1em; }
   .greet__bless { font-size: 11px; letter-spacing: 0.12em; margin-top: 9px; }
   .hint { bottom: calc(68px + var(--safe-bottom)); font-size: 10px; letter-spacing: 0.12em; }
   .toolbar { bottom: calc(12px + var(--safe-bottom)); gap: 7px; }
