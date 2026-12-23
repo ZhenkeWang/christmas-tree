@@ -59,19 +59,26 @@ python3 -m http.server 8787 --directory site --bind 127.0.0.1
 
 ## 目录结构
 
+本地工作目录（`D:\DeepSeek Harness\christmas-tree`）：
+
 ```
 christmas-tree/
-├─ site/                     ← 部署目录（GitHub Pages 的 main 分支根目录）
+├─ site/                     ← 网站本体，也是 GitHub 仓库的全部内容
 │  ├─ index.html
 │  ├─ manifest.webmanifest
 │  └─ assets/{css,js,fonts,og-cover.jpg,icons,favicon.svg}
 ├─ tools/
 │  ├─ shoot.py               ← Playwright 视觉回归 & 生成 OG 封面 / 图标
-│  └─ build_fonts.py         ← Ma Shan Zheng 子集化脚本（可选）
+│  ├─ verify_public.py       ← 线上地址冒烟测试（手机 / 桌面 / 分享链接）
+│  ├─ build_fonts.py         ← 字体下载 / 子集化脚本
+│  └─ subset_fonts.py
+├─ src/fonts/                ← 字体源文件
 ├─ shots/                    ← QA 截图（不部署）
 ├─ start-local.bat / .sh
 └─ README.md
 ```
+
+GitHub 仓库 <https://github.com/ZhenkeWang/christmas-tree> 的根目录直接对应 `site/`（README 也复制了一份过去），因此 Pages 无需构建步骤，推送即发布。
 
 ## 部署
 
@@ -92,10 +99,11 @@ gh api -X POST repos/ZhenkeWang/christmas-tree/pages -f 'source[branch]=main' -f
 
 ```bash
 pip install playwright && python -m playwright install chromium   # 本机也可直接使用已装 Chrome
-python tools/shoot.py
+python tools/shoot.py          # 本地视觉回归（需先启动本地服务）
+python tools/verify_public.py  # 线上地址冒烟测试
 ```
 
-脚本会覆盖：手机竖屏全流程（输入 → 空值报错 → 转场 → 揭示 → 亮灯 → 卡片弹窗 → 返回）、桌面、横屏紧凑、平板、小屏、分享链接自动亮灯、复制提示、iPhone 安全区模拟；并重新生成 `og-cover.jpg` 与图标。输出在 `shots/`。
+`shoot.py` 会覆盖：手机竖屏全流程（输入 → 空值报错 → 转场 → 揭示 → 亮灯 → 卡片弹窗 → 返回）、桌面、横屏紧凑、平板、小屏、分享链接自动亮灯、复制提示、iPhone 安全区模拟；并重新生成 `og-cover.jpg` 与图标。`verify_public.py` 会真实打开线上地址，检查字体加载、控制台报错、失败请求、1080×1440 卡片与 `?name=` 自动亮灯。输出在 `shots/`。
 
 ## 字体与素材许可
 
