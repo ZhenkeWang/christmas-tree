@@ -19,6 +19,14 @@
 
 ## 发到微信聊天框
 
+`deliverables/` 里已经放好给「汪桢科」这一版的三件套，可直接发：
+
+| 文件 | 说明 |
+| --- | --- |
+| `merry-christmas-wangzhenke.png` | 1080×1440 祝福卡片，2.3 MB，微信里点开最清晰 |
+| `merry-christmas-wangzhenke.mp4` | 10 秒过程视频（输入名字 → 转场 → 亮灯 → 艺术字），720×1560，H.264，2.7 MB |
+| `merry-christmas-demo.gif` | 同上的 330 宽 GIF，4.3 MB，聊天框里自动循环播放 |
+
 - **发图片（最稳）**：点「保存卡片」→ 右上角菜单「在浏览器中打开 / 保存图片」，或长按预览图保存 → 微信聊天框里作为图片发送。图片是 1080×1440 竖版，聊天框缩略图和点开都清晰。
 - **发链接**：点「分享给朋友」复制链接，或直接复制 `?name=你的名字` 的地址；对方在微信里点开就能看到你的专属圣诞树（微信内置浏览器同样能播放动画；分享按钮会退化为复制提示，属正常现象）。
 - 微信里没有自定义分享卡片签名，卡片缩略图由页面首图 `assets/og-cover.jpg` 兜底；其它平台（iMessage / Telegram / X / Slack 等）会读取 Open Graph 信息。
@@ -70,10 +78,12 @@ christmas-tree/
 ├─ tools/
 │  ├─ shoot.py               ← Playwright 视觉回归 & 生成 OG 封面 / 图标
 │  ├─ verify_public.py       ← 线上地址冒烟测试（手机 / 桌面 / 分享链接）
+│  ├─ record_demo.py         ← 录一段手机端过程视频（输入 → 转场 → 亮灯）
 │  ├─ build_fonts.py         ← 字体下载 / 子集化脚本
 │  └─ subset_fonts.py
 ├─ src/fonts/                ← 字体源文件
-├─ shots/                    ← QA 截图（不部署）
+├─ shots/                    ← QA 截图与录屏原始文件（不部署）
+├─ deliverables/             ← 可直接发微信的卡片 PNG / MP4 / GIF
 ├─ start-local.bat / .sh
 └─ README.md
 ```
@@ -103,7 +113,7 @@ python tools/shoot.py          # 本地视觉回归（需先启动本地服务�
 python tools/verify_public.py  # 线上地址冒烟测试
 ```
 
-`shoot.py` 会覆盖：手机竖屏全流程（输入 → 空值报错 → 转场 → 揭示 → 亮灯 → 卡片弹窗 → 返回）、桌面、横屏紧凑、平板、小屏、分享链接自动亮灯、复制提示、iPhone 安全区模拟；并重新生成 `og-cover.jpg` 与图标。`verify_public.py` 会真实打开线上地址，检查字体加载、控制台报错、失败请求、1080×1440 卡片与 `?name=` 自动亮灯。输出在 `shots/`。
+`shoot.py` 会覆盖：手机竖屏全流程（输入 → 空值报错 → 转场 → 揭示 → 亮灯 → 卡片弹窗 → 返回）、桌面、横屏紧凑、平板、小屏、分享链接自动亮灯、复制提示、iPhone 安全区模拟；并重新生成 `og-cover.jpg` 与图标。`verify_public.py` 会真实打开线上地址，检查字体加载、控制台报错、失败请求、1080×1440 卡片与 `?name=` 自动亮灯。`record_demo.py` 用 Playwright 录屏（需先 `python -m playwright install ffmpeg`），再配合本机 ffmpeg 转 MP4 / GIF。输出在 `shots/`。
 
 ## 字体与素材许可
 
